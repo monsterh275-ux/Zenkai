@@ -47,3 +47,4 @@ jobs:
         with:
           files: |
             app/build/outputs/apk/release/*.apk
+#trigger
