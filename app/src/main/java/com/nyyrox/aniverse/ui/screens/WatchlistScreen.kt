@@ -317,7 +317,7 @@ fun WatchlistScreen(
 
                         .fillMaxWidth()
 
-                        .padding(top = 12.dp, bottom = 4.dp)
+                        .padding(top = 64.dp, bottom = 4.dp)
 
                 ) {
 
