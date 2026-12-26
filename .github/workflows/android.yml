@@ -3,11 +3,7 @@ name: Build ZENKAI APK
 on:
   push:
     branches: [ main ]
-    tags: [ 'v*' ]
   workflow_dispatch:
-
-permissions:
-  contents: write
 
 jobs:
   build:
@@ -17,34 +13,19 @@ jobs:
         uses: actions/checkout@v4
 
       - name: Set up JDK 17
-        uses: actions/setup-java@v5
+        uses: actions/setup-java@v4
         with:
           distribution: temurin
           java-version: '17'
 
-      - name: Set up Gradle 8.13
-        uses: gradle/actions/setup-gradle@v4
-        with:
-          gradle-version: '8.13'
+      - name: Grant execute permission for gradlew
+        run: chmod +x gradlew
 
-      - name: Build Release APK
-        run: gradle --no-daemon :app:assembleRelease
+      - name: Build Debug APK
+        run: ./gradlew assembleDebug --no-daemon
 
-      - name: Upload Release APK
+      - name: Upload APK
         uses: actions/upload-artifact@v4
-        continue-on-error: true
         with:
-          name: zenkai-release-apk
-          path: app/build/outputs/apk/release/*.apk
-          if-no-files-found: error
-          overwrite: true
-          retention-days: 2
-
-      - name: Create GitHub Release
-        if: startsWith(github.ref, 'refs/tags/v')
-        uses: softprops/action-gh-release@v2
-        continue-on-error: true
-        with:
-          files: |
-            app/build/outputs/apk/release/*.apk
-#trigger
+          name: zenkai-debug-apk
+          path: app/build/outputs/apk/debug/*.apk
